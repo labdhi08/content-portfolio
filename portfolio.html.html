@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labdhi Jain — Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --cream: #f5f0e8;
+    --warm: #e8ddc8;
+    --gold: #c9973a;
+    --rust: #b85c38;
+    --sage: #7a8c6e;
+    --paper: #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250, 247, 242, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,151,58,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--rust);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--sage);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-bio {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: #5a4f43;
+    max-width: 420px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--warm);
+  }
+
+  .hero-right::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 50vw;
+    color: rgba(201,151,58,0.06);
+    position: absolute;
+    top: -10%;
+    right: -15%;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    left: 3rem;
+    display: flex;
+    gap: 3rem;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8a7a6a;
+    margin-top: 0.3rem;
+  }
+
+  .hero-decor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 360px;
+    border: 2px solid rgba(201,151,58,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-decor::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(201,151,58,0.15);
+  }
+
+  .decor-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .decor-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold);
+    text-align: center;
+    padding: 0 2rem;
+    line-height: 1.6;
+  }
+
+  /* ── SECTIONS GENERAL ── */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--ink);
+    padding: 5rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr 2px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .strip-divider { background: rgba(255,255,255,0.1); }
+
+  .strip-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .strip-item p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+  }
+
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .tag {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(201,151,58,0.4);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio { padding: 7rem 5rem; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 3.5rem;
+    border-bottom: 2px solid var(--warm);
+    justify-content: center;
+  }
+
+  .tab-btn {
+    padding: 0.8rem 2rem;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9a8a7a;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .tab-btn.active { color: var(--ink); }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Blog Cards */
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+  .blog-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+  .blog-card-top {
+    height: 6px;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+  }
+
+  .blog-card-body { padding: 2rem; }
+
+  .blog-category {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .blog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .blog-card p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #6a5f53;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .blog-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: #9a8a7a;
+    border-top: 1px solid var(--warm);
+    padding-top: 1rem;
+  }
+
+  .read-more {
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .read-more::after { content: '→'; transition: transform 0.2s; }
+  .read-more:hover::after { transform: translateX(4px); }
+
+  /* Full article modal-like expansion */
+  .article-full {
+    display: none;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 3.5rem;
+    margin-top: 2rem;
+    position: relative;
+    animation: fadeIn 0.4s ease;
+  }
+  .article-full.show { display: block; }
+  .article-full h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .article-full .article-meta {
+    font-size: 0.78rem;
+    color: #9a8a7a;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--warm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .article-full h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--rust);
+    margin: 2rem 0 0.8rem;
+  }
+  .article-full p {
+    font-size: 0.97rem;
+    line-height: 1.9;
+    color: #4a3f33;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+  .article-full ul {
+    margin: 0.5rem 0 1.2rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #4a3f33;
+    font-weight: 300;
+  }
+  .close-article {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: var(--warm);
+    border: none;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .close-article:hover { background: var(--gold); color: #fff; }
+
+  /* Script Cards */
+  .script-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .script-card {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .script-card:hover { transform: translateY(-4px); }
+
+  .script-card::before {
+    content: '▶';
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 44px; height: 44px;
+    background: var(--rust);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    border-radius: 50%;
+  }
+
+  .script-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .script-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .script-card p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .script-duration {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1rem;
+  }
+
+  /* Script full view */
+  .script-full {
+    display: none;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3.5rem;
+    margin-top: 2rem;
+    position: relative;
+    animation: fadeIn 0.4s ease;
+    font-family: 'DM Sans', monospace;
+  }
+  .script-full.show { display: block; }
+  .script-full h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .script-full .script-meta {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .script-section {
+    margin-bottom: 2rem;
+  }
+  .script-section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .script-section p {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    padding: 1rem 1.5rem;
+    border-left: 2px solid var(--rust);
+    background: rgba(255,255,255,0.03);
+  }
+  .script-section .stage-direction {
+    font-style: italic;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.82rem;
+    border-left: 2px solid rgba(255,255,255,0.15);
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    background: none;
+  }
+  .close-script {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .close-script:hover { background: var(--rust); }
+
+  /* Social Card */
+  .social-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
+
+  .social-phone {
+    background: #fff;
+    border-radius: 32px;
+    border: 10px solid var(--ink);
+    padding: 1.5rem;
+    max-width: 320px;
+    margin: 0 auto;
+    box-shadow: 30px 30px 0 var(--warm);
+  }
+
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.7rem;
+    color: #9a8a7a;
+  }
+
+  .instagram-post {
+    background: var(--paper);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ig-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .ig-avatar {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .ig-username {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .ig-image {
+    height: 200px;
+    background: linear-gradient(135deg, #f5deb3, #d4a76a, #8b4513);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ig-image-text {
+    text-align: center;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    padding: 1rem;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .ig-actions {
+    padding: 0.6rem 0.8rem;
+    display: flex;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+  }
+
+  .ig-likes {
+    padding: 0 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .ig-caption {
+    padding: 0 0.8rem 0.8rem;
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: #5a4f43;
+  }
+
+  .ig-caption strong { color: var(--ink); }
+
+  .ig-hashtags {
+    color: #4a7fd4;
+    font-size: 0.65rem;
+  }
+
+  .social-details {
+    padding: 2rem 0;
+  }
+
+  .social-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .social-details .platform-badge {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border-radius: 3px;
+  }
+
+  .social-details p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #6a5f53;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .content-breakdown {
+    background: var(--warm);
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .content-breakdown h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .content-item {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .content-item-label {
+    font-weight: 500;
+    color: var(--rust);
+    min-width: 90px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+
+  .content-item-value {
+    color: #5a4f43;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--ink);
+    padding: 8rem 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: 'HELLO';
+    font-family: 'Playfair Display', serif;
+    font-size: 25vw;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(255,255,255,0.02);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .contact-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact h2 em { color: var(--gold); font-style: italic; }
+
+  .contact-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,151,58,0.4);
+    padding-bottom: 0.3rem;
+    margin-bottom: 3rem;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: #fff; }
+
+  .social-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .social-link {
+    padding: 0.7rem 1.8rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d0b09;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 6rem 2.5rem 3rem; }
+    .hero-right { height: 300px; }
+    .about-strip { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 2.5rem; }
+    .strip-divider { display: none; }
+    .portfolio { padding: 5rem 2.5rem; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .script-grid { grid-template-columns: 1fr; }
+    .social-grid { grid-template-columns: 1fr; }
+    .contact { padding: 5rem 2.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-left { padding: 5rem 1.5rem 2rem; }
+    .portfolio { padding: 4rem 1.5rem; }
+    .tabs { overflow-x: auto; padding-bottom: 0; }
+    .tab-btn { padding: 0.8rem 1.2rem; white-space: nowrap; }
+    .article-full, .script-full { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Labdhi Jain</div>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about-strip">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Content Writer & Storyteller</div>
+    <h1 class="hero-name">Words<br>that <em>move</em><br>people.</h1>
+    <div class="hero-title">Beginner · Passionate · Purpose-Driven</div>
+    <p class="hero-bio">
+      I turn ideas into compelling narratives — whether it's a blog post, a YouTube script, or a caption that stops the scroll. Based in India, writing for the world.
+    </p>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-decor">
+      <div class="decor-icon">✍️</div>
+      <div class="decor-text">"Every great story begins with a single, courageous sentence."</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Samples</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Niches</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Ideas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT STRIP ── -->
+<div id="about-strip" class="about-strip">
+  <div class="strip-item">
+    <h3>Who I Am</h3>
+    <p>A curious mind with a love for words. I'm an aspiring content writer focused on creating meaningful, reader-first content across niches — lifestyle, tech, personal growth, and beyond.</p>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <h3>What I Write</h3>
+    <div class="skills-tags">
+      <span class="tag">Blog Articles</span>
+      <span class="tag">YouTube Scripts</span>
+      <span class="tag">Social Media</span>
+      <span class="tag">SEO Content</span>
+      <span class="tag">Newsletters</span>
+      <span class="tag">Captions</span>
+    </div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-item">
+    <h3>My Approach</h3>
+    <p>Research deeply, write clearly, edit ruthlessly. I believe great content informs, entertains, and creates a genuine connection between brand and audience.</p>
+  </div>
+</div>
+
+<!-- ── PORTFOLIO ── -->
+<section id="portfolio" class="portfolio">
+  <div class="section-header fade-up">
+    <span class="section-label">Portfolio</span>
+    <h2 class="section-title">Selected <em>Work Samples</em></h2>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('blogs', this)">Blog Articles</button>
+    <button class="tab-btn" onclick="switchTab('scripts', this)">YouTube Scripts</button>
+    <button class="tab-btn" onclick="switchTab('social', this)">Social Media</button>
+  </div>
+
+  <!-- BLOGS TAB -->
+  <div id="blogs" class="tab-content active">
+    <div class="blog-grid">
+
+      <!-- Blog 1 -->
+      <div class="blog-card fade-up" onclick="toggleArticle('article1', this)">
+        <div class="blog-card-top"></div>
+        <div class="blog-card-body">
+          <div class="blog-category">Lifestyle · Productivity</div>
+          <h3>Why Your Morning Routine Is Secretly Sabotaging You</h3>
+          <p>We've been sold the 5 AM dream. Alarm rings, you spring out of bed, journal, meditate, and hit the gym — all before sunrise. But what if that perfect routine is actually holding you back?</p>
+          <div class="blog-meta">
+            <span>8 min read · 1,200 words</span>
+            <span class="read-more">Read article</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog 2 -->
+      <div class="blog-card fade-up" onclick="toggleArticle('article2', this)">
+        <div class="blog-card-top"></div>
+        <div class="blog-card-body">
+          <div class="blog-category">Technology · Beginner's Guide</div>
+          <h3>AI Tools for Students: 7 That Actually Save Time (And 3 That Don't)</h3>
+          <p>Artificial intelligence is no longer a sci-fi concept — it's sitting in your browser tab. But not every shiny AI tool is worth your time or your trust.</p>
+          <div class="blog-meta">
+            <span>10 min read · 1,500 words</span>
+            <span class="read-more">Read article</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blog 3 -->
+      <div class="blog-card fade-up" onclick="toggleArticle('article3', this)">
+        <div class="blog-card-top"></div>
+        <div class="blog-card-body">
+          <div class="blog-category">Personal Growth · Mindset</div>
+          <h3>The Quiet Power of Doing Nothing: A Case for Intentional Rest</h3>
+          <p>In a world that glorifies the grind, choosing to do nothing feels almost rebellious. But what if idleness was the most productive thing you could do?</p>
+          <div class="blog-meta">
+            <span>6 min read · 900 words</span>
+            <span class="read-more">Read article</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Articles -->
+    <div id="article1" class="article-full">
+      <button class="close-article" onclick="closeArticle('article1')">✕</button>
+      <span class="blog-category">Lifestyle · Productivity</span>
+      <h2>Why Your Morning Routine Is Secretly Sabotaging You</h2>
+      <div class="article-meta">1,200 words · 8 min read · Sample Blog Article</div>
+
+      <p>We've been sold a dream. The alarm rings at 5 AM. You spring out of bed, down a glass of lemon water, journal three pages, meditate for twenty minutes, exercise for forty-five, read ten pages, and eat a nutritious breakfast — all before the sun has fully risen. You've seen the YouTube videos. You've read the books. You know the routine is supposed to change your life.</p>
+      <p>So why do you feel exhausted by 11 AM?</p>
+
+      <h3>The Problem With Borrowed Routines</h3>
+      <p>Here's the uncomfortable truth: the morning routine you've carefully pieced together from podcasts and bestsellers wasn't designed for you. It was designed for someone else — someone with different biology, different responsibilities, and different goals.</p>
+      <p>Tim Cook wakes at 3:45 AM. Arianna Huffington sleeps eight hours and considers it non-negotiable. Both are wildly successful. Both have radically different mornings. Yet the productivity industry packages one of these as "the secret" and sells it to millions.</p>
+      <p>When you adopt someone else's routine wholesale, you're not building a habit — you're wearing a costume. And costumes are exhausting to keep on.</p>
+
+      <h3>The Hidden Cost of Willpower</h3>
+      <p>Every item on your morning checklist requires a decision. And decisions cost energy. Psychologists call this "decision fatigue" — the mental drain that comes from making too many choices, regardless of their size.</p>
+      <p>When your morning is a gauntlet of tasks to tick off, you arrive at your actual work already drained. You've spent your best cognitive hours performing a performance of productivity — rather than doing the work that matters.</p>
+
+      <h3>What Actually Works: The Identity-First Approach</h3>
+      <p>The research on habit formation is clear: lasting routines aren't built on discipline alone. They're built on identity. Instead of asking "What should I do in the morning?" ask "Who do I want to be?" Then design mornings that reflect that person — not someone else's ideal.</p>
+      <ul>
+        <li>A writer's morning might start with fifteen minutes of freewriting — not meditation.</li>
+        <li>A new parent's "routine" might simply mean getting to shower before work.</li>
+        <li>A creative professional might do their best thinking at 10 PM and should stop forcing 5 AM alarm optimism.</li>
+      </ul>
+
+      <h3>The Permission You've Been Waiting For</h3>
+      <p>You don't need to wake at dawn to be worthy. You don't need a perfectly ordered morning to have a productive day. What you need is a morning that feels like yours — one that moves at your pace, reflects your values, and leaves you energized rather than depleted.</p>
+      <p>Start with just one thing. One small anchor that signals to your brain: today begins now. Everything else is optional.</p>
+      <p>The most powerful morning routine is the one you'll actually do tomorrow.</p>
+    </div>
+
+    <div id="article2" class="article-full">
+      <button class="close-article" onclick="closeArticle('article2')">✕</button>
+      <span class="blog-category">Technology · Beginner's Guide</span>
+      <h2>AI Tools for Students: 7 That Actually Save Time (And 3 That Don't)</h2>
+      <div class="article-meta">1,500 words · 10 min read · Sample Blog Article</div>
+
+      <p>Artificial intelligence is no longer a concept from science fiction — it's sitting in your browser tab, probably right next to your assignment tab that you've had open for three days. Students today have access to AI tools that would have seemed like magic a decade ago. The challenge isn't access. It's knowing which tools are genuinely useful and which are shiny distractions.</p>
+      <p>After testing dozens of tools, here's an honest breakdown.</p>
+
+      <h3>The 7 That Actually Deliver</h3>
+      <ul>
+        <li><strong>Notion AI</strong> — Summarizes your notes, generates outlines, and helps structure complex research. If you already use Notion, it's seamlessly integrated.</li>
+        <li><strong>Grammarly</strong> — Still the gold standard for grammar and tone. The AI suggestions for clarity are genuinely helpful for academic writing.</li>
+        <li><strong>Perplexity AI</strong> — Think of it as a search engine that actually cites its sources. Invaluable for research without the rabbit hole.</li>
+        <li><strong>Otter.ai</strong> — Records and transcribes lectures in real time. You can actually pay attention in class instead of furiously typing.</li>
+        <li><strong>Quizlet's AI features</strong> — Automatically generates flashcard sets from your notes. Study smarter, not longer.</li>
+        <li><strong>Wolfram Alpha</strong> — Not "new" AI, but still unmatched for mathematics, science, and showing step-by-step reasoning.</li>
+        <li><strong>Elicit</strong> — Built for research. It scans academic papers and extracts key findings. A literature review's best friend.</li>
+      </ul>
+
+      <h3>The 3 That Overpromise</h3>
+      <ul>
+        <li><strong>AI essay writers (most of them)</strong> — They produce fluent mediocrity. The output sounds plausible but lacks the specific argument your professor is looking for — and plagiarism detection is catching up fast.</li>
+        <li><strong>Auto-summarizers for textbooks</strong> — Summaries remove context. In subjects like history, philosophy, or law, that context IS the lesson.</li>
+        <li><strong>AI "study schedule generators"</strong> — They generate generic plans that don't account for your actual life. A calendar app you fill yourself works better.</li>
+      </ul>
+
+      <h3>The Golden Rule</h3>
+      <p>Use AI to enhance your thinking, not replace it. The students who thrive with these tools are the ones using them to go deeper — to research more, understand better, and produce work that's unmistakably theirs. The ones who struggle are those trying to outsource the thinking entirely.</p>
+      <p>Your education is an investment in your own mind. Let AI sharpen it — not hollow it out.</p>
+    </div>
+
+    <div id="article3" class="article-full">
+      <button class="close-article" onclick="closeArticle('article3')">✕</button>
+      <span class="blog-category">Personal Growth · Mindset</span>
+      <h2>The Quiet Power of Doing Nothing: A Case for Intentional Rest</h2>
+      <div class="article-meta">900 words · 6 min read · Sample Blog Article</div>
+
+      <p>There is a particular kind of guilt that arrives on a Sunday afternoon when you are doing absolutely nothing. You're not reading something educational. You're not working on a side project. You're not even scrolling — you're just sitting there, watching light move across the wall. And somehow, your brain insists this is wrong.</p>
+      <p>We live in a culture that has monetized every moment of human attention. Rest, in this worldview, is either a reward for sufficient productivity or a symptom of laziness. But a growing body of research — and a number of very wise humans throughout history — would suggest otherwise.</p>
+
+      <h3>What Happens in the Quiet</h3>
+      <p>Neuroscience has a name for what your brain does when you're not actively focused on a task: the Default Mode Network, or DMN. Far from shutting down, the DMN is intensely active during rest. It's where memory consolidation happens. Where you process emotions, make meaning, and generate your most original ideas.</p>
+      <p>The "shower thought" phenomenon — that flash of insight that arrives when you're shampooing your hair — is the DMN at work. It couldn't happen while you were staring at a spreadsheet.</p>
+
+      <h3>Intentional Rest vs. Passive Collapse</h3>
+      <p>There's an important distinction to make. Intentional rest is chosen, deliberate, and restorative. It might look like a slow walk without headphones, an afternoon nap, or simply sitting in a chair watching the sky.</p>
+      <p>Passive collapse — doomscrolling until midnight, watching five more episodes when you meant to stop at one — isn't rest. It's numbing. And it leaves you more depleted than before.</p>
+      <p>The difference is intention. One is something you choose. The other is something you fall into.</p>
+
+      <h3>Rest as a Creative Practice</h3>
+      <p>Some of history's most productive minds were also history's most deliberate resters. Darwin walked for hours daily without agenda. Einstein played violin. Agatha Christie spent long afternoons doing nothing she'd later describe as "useful."</p>
+      <p>They understood something we've largely forgotten: the mind needs fallow periods the way farmland does. You cannot harvest indefinitely without replenishing the soil.</p>
+
+      <h3>Start Resting on Purpose</h3>
+      <p>This week, try scheduling one hour of intentional rest. No phone, no podcast, no productivity. Just be. Notice what thoughts surface. Notice what your body needs. Notice how strange and uncomfortable the silence feels at first — and then, gradually, how good.</p>
+      <p>Doing nothing, it turns out, is one of the most powerful things you can do.</p>
+    </div>
+  </div>
+
+  <!-- SCRIPTS TAB -->
+  <div id="scripts" class="tab-content">
+    <div class="script-grid">
+
+      <div class="script-card fade-up" onclick="toggleScript('script1', this)">
+        <div class="script-type">YouTube Script · Educational</div>
+        <h3>Why You Can't Focus (And What Your Brain Actually Needs)</h3>
+        <p>A science-backed explainer on attention, distraction, and the one habit that rewires your brain for deep focus.</p>
+        <div class="script-duration">Est. Runtime: 8–10 min · Hook + 4 Sections + CTA</div>
+      </div>
+
+      <div class="script-card fade-up" onclick="toggleScript('script2', this)">
+        <div class="script-type">YouTube Script · Lifestyle</div>
+        <h3>I Tried Living Without Social Media for 30 Days. Here's What No One Tells You.</h3>
+        <p>A personal narrative script designed to drive engagement, shares, and comments through honest storytelling and relatable moments.</p>
+        <div class="script-duration">Est. Runtime: 10–12 min · Personal Story Format</div>
+      </div>
+
+    </div>
+
+    <div id="script1" class="script-full">
+      <button class="close-script" onclick="closeScript('script1')">✕</button>
+      <h2>Why You Can't Focus (And What Your Brain Actually Needs)</h2>
+      <div class="script-meta">YouTube Script · Educational · ~8-10 min · Sample Work</div>
+
+      <div class="script-section">
+        <div class="script-section-label">🎬 Hook (0:00 – 0:30)</div>
+        <p>You sat down to work an hour ago. You've checked your phone fourteen times, made two cups of tea, reorganized your desk, and opened four different browser tabs — none of which are related to the thing you're supposed to be doing. Sound familiar? The problem isn't your discipline. The problem isn't your willpower. The problem is that nobody ever taught you how your brain actually works — and today, I want to fix that.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📋 Section 1: The Attention Economy</div>
+        <p class="stage-direction">[Pause. Look directly at camera.]</p>
+        <p>Your attention is the most valuable thing you own. And a trillion-dollar industry is competing for it every single second. Apps are designed by teams of behavioral psychologists whose entire job is to make you check your phone one more time. Notifications, infinite scroll, red notification badges — none of that is accidental. It's engineered to exploit the same reward circuits in your brain as gambling machines. So the first thing I want you to understand is: this isn't a you problem. It's a design problem. And once you see it, you can't unsee it.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📋 Section 2: How Focus Actually Works</div>
+        <p class="stage-direction">[Cut to whiteboard animation or B-roll of brain scan imagery]</p>
+        <p>Your brain has two primary modes of attention. Focused mode — when you're actively working on something — and diffuse mode — when you're relaxed and not actively thinking. Here's what's surprising: you need both. Deep focus requires periods of complete disengagement. The brain literally consolidates learning and builds new neural pathways during rest. This is why your best ideas arrive in the shower. Your brain was doing background processing you weren't even aware of. What wrecks focus isn't rest — it's distraction. Every time you switch tasks, your brain pays a "switching cost." It takes an average of 23 minutes to return to full concentration after an interruption. Twenty-three minutes. For one notification.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📋 Section 3: The One Habit That Changes Everything</div>
+        <p>The research is unambiguous: single-tasking is a superpower. And the single most effective way to single-task is something called time-blocking. You dedicate specific chunks of time to one task only. No email. No phone. No "quick checks." During that block, the only thing that exists is the work in front of you. Start small. Try twenty-five minutes — the Pomodoro Technique. Set a timer. Work until it rings. Then take a five-minute break. Do this four times, then take a longer break. It sounds almost embarrassingly simple. But the research behind it — and the testimonials of millions of people — say it works.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📢 Call to Action (Final 30 sec)</div>
+        <p>So here's your challenge this week: pick one two-hour block. Put your phone in another room. Close every browser tab you don't need. Set a timer. And work on the one thing that matters most. Just once. See how it feels. I promise the notifications will survive without you. Drop a comment below telling me what you're going to focus on this week — I read every single one. And if this helped you, share it with one person who needs to hear it. I'll see you in the next one.</p>
+      </div>
+    </div>
+
+    <div id="script2" class="script-full">
+      <button class="close-script" onclick="closeScript('script2')">✕</button>
+      <h2>I Tried Living Without Social Media for 30 Days. Here's What No One Tells You.</h2>
+      <div class="script-meta">YouTube Script · Personal Narrative · ~10-12 min · Sample Work</div>
+
+      <div class="script-section">
+        <div class="script-section-label">🎬 Hook (0:00 – 0:45)</div>
+        <p>Thirty days ago, I deleted every social media app from my phone. Instagram, gone. Twitter, gone. LinkedIn — honestly, that one felt like a relief. I told myself it would be an experiment. A detox. A reset. What I did not expect was how it would fundamentally change the way I think — and how uncomfortable that change would feel before it felt good. Today I'm sharing everything. The uncomfortable parts, the unexpected parts, and the one thing I wish someone had warned me about before I started.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📋 Week 1: The Withdrawal</div>
+        <p class="stage-direction">[Casual, slightly embarrassed tone — build rapport]</p>
+        <p>I'm not going to sugarcoat it. The first week was rough. Not in a dramatic way — I didn't have headaches or anything. But I kept reaching for my phone out of pure habit. I'd pick it up, open the folder where the apps used to be, stare at nothing, and put it back down. This happened maybe thirty times a day. What it revealed was how much of my phone use wasn't intentional at all. It was automatic. Reflexive. A way of filling every micro-moment of boredom or discomfort. And without that escape valve, I had to actually sit with those feelings. It was uncomfortable. And weirdly valuable.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📋 Week 2: The Strange Silence</div>
+        <p>By week two, something shifted. I started noticing things I'd tuned out. The sound of my neighborhood in the morning. Conversations I was actually present for instead of half-listening while scrolling under the table. I read four books in two weeks — not because I'm disciplined, but because reading was what I actually wanted to do when I wasn't being pulled elsewhere. Here's the thing nobody tells you: social media doesn't just take your time. It shapes your thoughts. What you see conditions what you want, what you worry about, and what you think is normal. Without that constant input, my thoughts got quieter. And then, slowly, more mine.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📋 The Part Nobody Warns You About</div>
+        <p>Here it is. The uncomfortable truth I wasn't ready for. I missed it. Not the content — I didn't miss the content at all. I missed the feeling of being connected. Of knowing what was happening in other people's lives, even people I hadn't spoken to in years. Social media creates a parasocial intimacy — you feel close to people without actually being close. When that disappeared, I realized how few of my social connections were real versus performed. That realization was clarifying. And slightly lonely. But it pushed me to actually message the people I cared about. To make real plans. To be a real friend, not just a silent watcher of someone's highlight reel.</p>
+      </div>
+
+      <div class="script-section">
+        <div class="script-section-label">📢 Conclusion + Call to Action</div>
+        <p>I did come back. I'm on social media again — but differently. I check it intentionally, at set times, with a time limit. I've unfollowed accounts that made me feel worse. I've kept the ones that genuinely add value. And I now know I can live without it — which changes my relationship to it entirely. If you're curious about trying this, I'd encourage you to start with just seven days. One week. I promise something interesting will happen. Let me know in the comments — have you ever done a social media detox? Would you? I'm genuinely curious. Like this video if it resonated, and subscribe if you want more honest conversations like this one. See you next week.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL TAB -->
+  <div id="social" class="tab-content">
+    <div class="social-grid">
+
+      <div class="social-phone fade-up">
+        <div class="phone-status">
+          <span>9:41</span>
+          <span>Instagram</span>
+        </div>
+        <div class="instagram-post">
+          <div class="ig-header">
+            <div class="ig-avatar">A</div>
+            <div>
+              <div class="ig-username">labdhi.writes</div>
+            </div>
+          </div>
+          <div class="ig-image">
+            <div class="ig-image-text">"You don't need more motivation.<br>You need a smaller start."</div>
+          </div>
+          <div class="ig-actions">❤️ 🗨️ ✈️</div>
+          <div class="ig-likes">1,247 likes</div>
+          <div class="ig-caption">
+            <strong>labdhi.writes</strong> The hardest part isn't keeping the habit. It's starting it on the days you least want to. So make the start impossibly small. One sentence. One minute. One step out the door. That's it. That's the whole thing. 🌿<br><br>
+            <span class="ig-hashtags">#MindsetShift #ProductivityTips #PersonalGrowth #ContentCreator #WritingCommunity #SelfImprovement #SmallSteps #MindfulLiving</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-details fade-up">
+        <h3>Instagram Carousel / Single Post</h3>
+        <div class="platform-badge">Instagram</div>
+        <p>This post is designed for maximum organic reach in the personal growth niche. The hook quote is short, quotable, and emotionally resonant — optimized to be saved and shared. The caption deepens the idea without over-explaining, ending with implicit engagement bait (the relatable struggle of starting).</p>
+
+        <div class="content-breakdown">
+          <h4>Content Breakdown</h4>
+          <div class="content-item">
+            <span class="content-item-label">Visual Hook</span>
+            <span class="content-item-value">Short, punchy quote on clean, warm background — designed to stop the scroll and invite saves.</span>
+          </div>
+          <div class="content-item">
+            <span class="content-item-label">Caption</span>
+            <span class="content-item-value">Conversational, empathetic tone. Solves a real problem (procrastination) in under 80 words. No filler.</span>
+          </div>
+          <div class="content-item">
+            <span class="content-item-label">Hashtags</span>
+            <span class="content-item-value">Mix of niche (#WritingCommunity), mid-range (#PersonalGrowth), and broad (#SelfImprovement) tags for layered reach.</span>
+          </div>
+          <div class="content-item">
+            <span class="content-item-label">CTA</span>
+            <span class="content-item-value">Implicit — the post invites saves and shares through emotional resonance rather than direct ask.</span>
+          </div>
+          <div class="content-item">
+            <span class="content-item-label">Niche</span>
+            <span class="content-item-value">Personal growth, productivity, mindset — a high-engagement vertical on Instagram.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact">
+  <div class="contact-eyebrow">Open to Opportunities</div>
+  <h2>Let's create<br>something <em>together.</em></h2>
+  <p class="contact-subtitle">
+    Whether you need a blog post, a script, or a social strategy — I'm ready to bring your vision to life with words that actually work.
+  </p>
+  <a href="mailto:jainlabdhi780@gmail.com" class="contact-email">jainlabdhi780@gmail.com</a>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/labdhi-jain-262756263?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link">LinkedIn</a>
+    <a href="https://www.instagram.com/hey_labdhi._?igsh=MTNrNXB1dmV3dmQwZA==" target="_blank" class="social-link">Instagram</a>
+  </div>
+</section>
+
+<footer>
+  © 2024 Labdhi Jain · Content Writer Portfolio · Crafted with intention
+</footer>
+
+<script>
+  // TAB SWITCHING
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    // close any open articles/scripts
+    document.querySelectorAll('.article-full, .script-full').forEach(el => el.classList.remove('show'));
+  }
+
+  // ARTICLE TOGGLE
+  function toggleArticle(id, card) {
+    const article = document.getElementById(id);
+    const isOpen = article.classList.contains('show');
+    document.querySelectorAll('.article-full').forEach(a => a.classList.remove('show'));
+    if (!isOpen) {
+      article.classList.add('show');
+      setTimeout(() => article.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+  }
+
+  function closeArticle(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+
+  // SCRIPT TOGGLE
+  function toggleScript(id, card) {
+    const script = document.getElementById(id);
+    const isOpen = script.classList.contains('show');
+    document.querySelectorAll('.script-full').forEach(s => s.classList.remove('show'));
+    if (!isOpen) {
+      script.classList.add('show');
+      setTimeout(() => script.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+  }
+
+  function closeScript(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+
+  // SCROLL ANIMATIONS
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
